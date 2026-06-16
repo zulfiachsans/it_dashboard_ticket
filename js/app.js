@@ -7,6 +7,7 @@ import { TicketTable } from './components/TicketTable.js';
 import { TicketModal } from './components/TicketModal.js';
 import { DeleteModal } from './components/DeleteModal.js';
 import { ToastManager } from './components/ToastManager.js';
+import { TicketDetailPanel } from './components/TicketDetailPanel.js';
 
 class TicketApp {
     constructor() {
@@ -57,6 +58,7 @@ class TicketApp {
         this.ticketTable = new TicketTable(this.service, eventBus);
         this.ticketModal = new TicketModal(this.service, eventBus);
         this.deleteModal = new DeleteModal(this.service, eventBus);
+        this.detailPanel = new TicketDetailPanel(this.service, eventBus);
     }
 
     bindEvents() {
@@ -129,6 +131,7 @@ class TicketApp {
             if (e.key === 'Escape') {
                 this.ticketModal.close();
                 this.deleteModal.close();
+                this.detailPanel.close();
                 this.closeSidebar();
             }
         });
